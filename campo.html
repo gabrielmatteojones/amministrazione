@@ -58,7 +58,7 @@ permalink: /campo/
             dataCache = await response.json();
 
             const urlParams = new URLSearchParams(window.location.search);
-            const query = urlParams.get('q');
+            const query = urlParams.get('search');
             if (query) {
                 const term = decodeURIComponent(query);
                 searchInput.value = term;
