@@ -126,6 +126,96 @@
 
 
 
+
+
+
+
+
+
+
+
+
+<section class="it-hero-wrapper it-dark bg-primary">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+
+        {% assign post = site.posts.first %}
+
+        <div class="it-hero-text-wrapper bg-dark">
+          <span class="it-Categoria">Ultimo Post</span>
+          <h1 class="no_toc">{{ post.title }}</h1>
+
+          {% if post.excerpt %}
+          <p class="d-none d-lg-block">
+            {{ post.excerpt | strip_html | truncate: 160 }}
+          </p>
+          {% endif %}
+
+          <div class="it-btn-container">
+            <a class="btn btn-sm btn-light" href="{{ post.url | relative_url }}">
+              Leggi di più
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light py-5">
+  <div class="container">
+    <div class="row">
+
+      {% for post in site.posts limit:3 %}
+      <div class="col-md-4">
+        <div class="card-wrapper">
+          <div class="card card-img no-after">
+
+            {% if post.image %}
+            <div class="img-responsive-wrapper">
+              <div class="img-responsive">
+                <figure class="img-wrapper">
+                  <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
+                </figure>
+              </div>
+            </div>
+            {% endif %}
+
+            <div class="card-body">
+              <h5 class="card-title">{{ post.title }}</h5>
+
+              <p class="card-text">
+                {{ post.excerpt | strip_html | truncate: 100 }}
+              </p>
+
+              <a href="{{ post.url | relative_url }}" class="read-more">
+                <span class="text">Leggi di più</span>
+                <svg class="icon">
+                  <use xlink:href="{{ '/bootstrap-italia/dist/svg/sprites.svg#it-arrow-right' | relative_url }}"></use>
+                </svg>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
 {{ content }}
 
 
