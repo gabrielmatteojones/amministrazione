@@ -1,0 +1,100 @@
+---
+layout: default
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricerca con Query URL</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f9f9f9; }
+        .search-container { max-width: 500px; margin: 0 auto; position: relative; }
+        
+        input#search-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        #results-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        #results-list li a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+
+        #results-list li a:hover { background: #f0f7ff; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="search-container">
+    <input type="text" id="search-input" placeholder="Cerca..." autocomplete="off">
+    <ul id="results-list"></ul>
+</div>
+
+<script>
+    const searchInput = document.getElementById('search-input');
+    const resultsList = document.getElementById('results-list');
+    const jsonUrl = 'https://gabrielmatteojones.github.io/www2/search.json';
+    let data = [];
+
+    // 1. Funzione per eseguire la ricerca
+    function performSearch(query) {
+        resultsList.innerHTML = '';
+        if (query.length < 2) return;
+
+        const matches = data.filter(item => 
+            item.title.toLowerCase().includes(query.toLowerCase())
+        );
+
+        matches.forEach(item => {
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="${item.url}">${item.title}</a>`;
+            resultsList.appendChild(li);
+        });
+    }
+
+    // 2. Caricamento dati e controllo Query String
+    async function init() {
+        try {
+            const response = await fetch(jsonUrl);
+            data = await response.json();
+
+            // Legge il parametro "q" dall'URL (es: ?q=esempio)
+            const urlParams = new URLSearchParams(window.location.search);
+            const queryParam = urlParams.get('q');
+
+            if (queryParam) {
+                searchInput.value = queryParam; // Mette il testo nella barra
+                performSearch(queryParam);      // Esegue la ricerca
+            }
+        } catch (e) {
+            console.error("Errore caricamento:", e);
+        }
+    }
+
+    // 3. Evento di digitazione manuale
+    searchInput.addEventListener('input', (e) => {
+        performSearch(e.target.value);
+    });
+
+    init();
+</script>
+
+</body>
+</html>
