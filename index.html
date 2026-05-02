@@ -1,107 +1,65 @@
 ---
 layout: default
+title: Risultati della ricerca
 ---
 
 <div class="container my-5">
-  <div class="row">
-    <div class="col-12 col-lg-8 offset-lg-2">
-      
-      <div class="form-group">
-        <div class="input-group">
-          <div class="input-group-prepend">
-            <div class="input-group-text">
-              <svg class="icon icon-sm icon-primary"><use xlink:href="/assets/bootstrap-italia/dist/svg/sprites.svg#it-search"></use></svg>
-            </div>
-          </div>
-          
-          <input type="text" id="search-input" class="form-control" placeholder="Cerca nel sito o clicca l'icona per Google..." autocomplete="off">
-          
-          <div class="input-group-append">
-            <button class="btn btn-outline-secondary" type="button" id="google-btn" title="Cerca su Google">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Color_Icon.svg" alt="Google" width="20">
-            </button>
+  <form action="/ricerca.html" method="GET">
+    <div class="form-group">
+      <div class="input-group">
+        <div class="input-group-prepend">
+          <div class="input-group-text">
+            <svg class="icon icon-sm icon-primary"><use xlink:href="/assets/bootstrap-italia/dist/svg/sprites.svg#it-search"></use></svg>
           </div>
         </div>
+        
+        <input type="text" name="q" class="form-control" placeholder="Cerca nel mio Google interno...">
+        
+        <div class="input-group-append">
+          <button class="btn btn-primary" type="submit">Cerca</button>
+        </div>
       </div>
-
-      <div id="results-container" class="mt-2">
-        <ul class="link-list" id="results-list"></ul>
-      </div>
-
     </div>
+  </form>
+</div>
+
+<div class="container my-5">
+  <h1>Risultati per: <span id="search-query"></span></h1>
+  <hr>
+  <div id="results-list" class="link-list-wrapper">
+    <ul class="link-list">
+      </ul>
   </div>
 </div>
 
-
-
-
-
-
-
-
-
-
-
 <script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
 
-<script src="search.json"></script>
-
 <script>
-// 1. Configurazione Ricerca Interna (Jekyll)
-  const sjs = SimpleJekyllSearch({
-    searchInput: document.getElementById('search-input'),
+  // Estraiamo la parola cercata dall'URL (es. ?q=parola)
+  const urlParams = new URLSearchParams(window.location.search);
+  const query = urlParams.get('q');
+  document.getElementById('search-query').innerText = query;
+
+  // Inizializziamo la ricerca sulla pagina dei risultati
+  SimpleJekyllSearch({
+    searchInput: document.createElement('input'), // Input virtuale per far funzionare la libreria
     resultsContainer: document.getElementById('results-list'),
     json: '/search.json',
     searchResultTemplate: `
       <li>
-        <a class="list-item left-icon" href="{url}">
+        <a class="list-item" href="{url}">
           <div class="it-right-zone">
             <span class="text"><strong>{title}</strong></span>
             <em>{content}</em>
           </div>
         </a>
       </li>`,
-    noResultsText: '<li class="list-item">Nessun risultato trovato nel sito.</li>'
+    noResultsText: '<p>Nessun risultato trovato nel catalogo interno.</p>'
   });
 
-  // 2. Funzione per cercare su Google
-  function searchGoogle() {
-    const query = document.getElementById('search-input').value;
-    if (query) {
-      window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
-    }
-  }
-
-  // Click sul pulsante Google
-  document.getElementById('google-btn').addEventListener('click', function(e) {
-    e.preventDefault();
-    searchGoogle();
-  });
-
-  // Gestione tasto INVIO
-  document.getElementById('search-input').addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') {
-        // Se vuoi che l'invio vada SEMPRE su Google (come un browser vero):
-        searchGoogle();
-        
-        // Se invece vuoi che vada su Google SOLO SE il sito è vuoto, usa:
-        /*
-        if (document.getElementById('results-list').innerText.includes("Nessun risultato")) {
-            searchGoogle();
-        }
-        */
-    }
-  });
+  // Trucco: forziamo la ricerca della query appena la pagina carica
+  setTimeout(() => {
+    const sjs = SimpleJekyllSearch({ /* stessa config sopra */ });
+    sjs.search(query);
+  }, 100);
 </script>
-<style>#results-container {
-    position: absolute;
-    width: 100%;
-    z-index: 1000;
-    background: white;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    max-height: 400px;
-    overflow-y: auto;
-}
-#results-list {
-    margin-bottom: 0;
-}</style>
