@@ -2,17 +2,73 @@
 layout: default
 ---
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
-
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
-
-      <div class="entry">
-        {{ post.excerpt }}
+<div class="container my-5">
+  <div class="row">
+    <div class="col-12 col-lg-8 offset-lg-2">
+      
+      <div class="form-group">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text">
+              <svg class="icon icon-sm icon-primary"><use xlink:href="/assets/bootstrap-italia/dist/svg/sprites.svg#it-search"></use></svg>
+            </div>
+          </div>
+          
+          <input type="text" id="search-input" class="form-control" placeholder="Cerca tra le pagine o su Google...">
+          
+          <div class="input-group-append">
+            <button class="btn btn-primary" type="button" id="google-btn" title="Cerca su Google">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Color_Icon.svg" alt="Google" width="20">
+            </button>
+          </div>
+        </div>
       </div>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
+      <div id="results-container" class="mt-4">
+        <ul class="link-list" id="results-list">
+          </ul>
+      </div>
+
+    </div>
+  </div>
 </div>
+
+
+<script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
+
+<script>
+  // 1. Configurazione Ricerca Interna (Jekyll)
+  SimpleJekyllSearch({
+    searchInput: document.getElementById('search-input'),
+    resultsContainer: document.getElementById('results-list'),
+    json: '/search.json',
+    searchResultTemplate: `
+      <li>
+        <a class="list-item left-icon" href="{url}">
+          <div class="it-right-zone">
+            <span class="text"><strong>{title}</strong></span>
+            <em>{content}</em>
+          </div>
+        </a>
+      </li>`,
+    noResultsText: '<li class="list-item">Nessun risultato trovato nel sito.</li>'
+  });
+
+  // 2. Funzione Pulsante Google
+  document.getElementById('google-btn').addEventListener('click', function() {
+    const query = document.getElementById('search-input').value;
+    if (query) {
+      window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+    } else {
+      alert("Scrivi qualcosa per cercare su Google!");
+    }
+  });
+
+  // Opzionale: Cerca su Google anche premendo INVIO se non ci sono risultati interni
+  document.getElementById('search-input').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter' && document.getElementById('results-list').children.length === 0) {
+        const query = this.value;
+        window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+    }
+  });
+</script>
