@@ -3,178 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ricerca con Invio</title>
+    <title>Ricerca Diretta via URL</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f2f5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 100px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f9;
             margin: 0;
+            padding: 40px 20px;
+            color: #333;
         }
 
-        .search-box {
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .search-form {
             display: flex;
             gap: 10px;
-            width: 100%;
-            max-width: 600px;
-            background: white;
-            padding: 10px;
-            border-radius: 50px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
         }
 
         input#search-input {
             flex: 1;
-            border: none;
-            padding: 10px 20px;
-            font-size: 18px;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
             outline: none;
-            border-radius: 50px;
         }
 
-        button#search-button {
+        input#search-input:focus {
+            border-color: #007bff;
+        }
+
+        button {
+            padding: 12px 25px;
             background-color: #007bff;
             color: white;
             border: none;
-            padding: 10px 25px;
-            border-radius: 50px;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
-            transition: background 0.2s;
         }
 
-        button#search-button:hover {
+        button:hover {
             background-color: #0056b3;
         }
 
-        #results-container {
-            width: 100%;
-            max-width: 600px;
-            margin-top: 30px;
+        #results-list {
+            list-style: none;
+            padding: 0;
         }
 
-        .result-item {
+        .result-card {
             background: white;
-            margin-bottom: 15px;
             padding: 20px;
+            margin-bottom: 15px;
             border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            transition: transform 0.1s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid #007bff;
         }
 
-        .result-item:hover {
-            transform: translateY(-2px);
-        }
-
-        .result-item a {
-            font-size: 20px;
-            color: #1a0dab;
+        .result-card a {
+            font-size: 1.2rem;
+            color: #007bff;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: bold;
         }
 
-        .result-item a:hover {
+        .result-card a:hover {
             text-decoration: underline;
         }
 
-        .result-item p {
-            margin: 5px 0 0;
-            color: #4d5156;
-            font-size: 14px;
+        .result-card p {
+            margin: 8px 0 0;
+            color: #666;
+            font-size: 0.95rem;
         }
 
-        .no-results {
-            color: #70757a;
+        .info-msg {
             text-align: center;
+            color: #888;
+            margin-top: 20px;
         }
     </style>
 </head>
 <body>
 
-    <div class="search-box">
-        <input type="text" id="search-input" placeholder="Cerca..." autocomplete="off">
-        <button id="search-button">Cerca</button>
+<div class="container">
+    <div class="search-form">
+        <input type="text" id="search-input" placeholder="Inserisci termine..." autocomplete="off">
+        <button id="search-btn">Cerca</button>
     </div>
 
-    <div id="results-container"></div>
+    <div id="results-list">
+        <p class="info-msg">Inizia una ricerca o usa un link diretto.</p>
+    </div>
+</div>
 
-    <script>
-        const searchInput = document.getElementById('search-input');
-        const searchButton = document.getElementById('search-button');
-        const resultsContainer = document.getElementById('results-container');
-        const jsonUrl = 'https://gabrielmatteojones.github.io/www2/search.json';
+<script>
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const resultsList = document.getElementById('results-list');
+    const jsonUrl = 'https://gabrielmatteojones.github.io/www2/search.json';
+
+    let dataCache = null;
+
+    // Funzione per caricare i dati e gestire la query dell'URL
+    async function init() {
+        try {
+            const response = await fetch(jsonUrl);
+            dataCache = await response.json();
+
+            // LOGICA DI REINDIRIZZO AUTOMATICO
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q'); // Cerca il parametro ?q=
+
+            if (query) {
+                const term = decodeURIComponent(query);
+                searchInput.value = term;
+                performSearch(term);
+            }
+        } catch (error) {
+            resultsList.innerHTML = '<p class="info-msg" style="color:red">Errore nel caricamento del database.</p>';
+        }
+    }
+
+    // Funzione che esegue la ricerca e stampa i link
+    function performSearch(term) {
+        if (!dataCache) return;
         
-        let database = [];
+        const query = term.toLowerCase().trim();
+        resultsList.innerHTML = ''; // Pulisce i vecchi risultati
 
-        // 1. Carica i dati dal JSON
-        async function loadData() {
-            try {
-                const response = await fetch(jsonUrl);
-                database = await response.json();
+        if (query === "") {
+            resultsList.innerHTML = '<p class="info-msg">Inserisci un termine per cercare.</p>';
+            return;
+        }
+
+        const filtered = dataCache.filter(item => {
+            return Object.values(item).some(val => 
+                String(val).toLowerCase().includes(query)
+            );
+        });
+
+        if (filtered.length > 0) {
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'result-card';
                 
-                // Controlla se c'è già una query nell'URL (es. ?q=test)
-                const params = new URLSearchParams(window.location.search);
-                const q = params.get('q');
-                if (q) {
-                    searchInput.value = q;
-                    executeSearch(q);
-                }
-            } catch (err) {
-                console.error("Errore caricamento database", err);
-            }
-        }
+                const title = item.title || "Documento";
+                const url = item.url || "#";
+                const snippet = item.content || item.description || "Nessuna descrizione disponibile.";
 
-        // 2. Funzione principale di ricerca
-        function executeSearch(query) {
-            const term = query.toLowerCase().trim();
-            resultsContainer.innerHTML = ''; // Pulisce i risultati precedenti
-
-            if (term === "") return;
-
-            // Filtra i dati
-            const matches = database.filter(item => {
-                return Object.values(item).some(val => 
-                    String(val).toLowerCase().includes(term)
-                );
+                card.innerHTML = `
+                    <a href="${url}">${title}</a>
+                    <p>${snippet.substring(0, 160)}...</p>
+                `;
+                resultsList.appendChild(card);
             });
-
-            // Mostra i risultati
-            if (matches.length > 0) {
-                matches.forEach(item => {
-                    const div = document.createElement('div');
-                    div.className = 'result-item';
-                    
-                    const title = item.title || "Senza Titolo";
-                    const url = item.url || "#";
-                    const description = item.content || item.description || "";
-
-                    div.innerHTML = `
-                        <a href="${url}">${title}</a>
-                        <p>${description.substring(0, 150)}${description.length > 150 ? '...' : ''}</p>
-                    `;
-                    resultsContainer.appendChild(div);
-                });
-            } else {
-                resultsContainer.innerHTML = `<p class="no-results">Nessun risultato trovato per: <b>${query}</b></p>`;
-            }
+        } else {
+            resultsList.innerHTML = `<p class="info-msg">Nessun risultato trovato per "<strong>${term}</strong>".</p>`;
         }
+    }
 
-        // 3. Gestione eventi (Click e Invio)
-        searchButton.addEventListener('click', () => {
-            executeSearch(searchInput.value);
-        });
+    // Gestione Eventi
+    searchBtn.addEventListener('click', () => performSearch(searchInput.value));
+    
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') performSearch(searchInput.value);
+    });
 
-        searchInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                executeSearch(searchInput.value);
-            }
-        });
-
-        loadData();
-    </script>
+    init();
+</script>
 
 </body>
 </html>
