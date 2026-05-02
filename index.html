@@ -14,19 +14,18 @@ layout: default
             </div>
           </div>
           
-          <input type="text" id="search-input" class="form-control" placeholder="Cerca tra le pagine o su Google...">
+          <input type="text" id="search-input" class="form-control" placeholder="Cerca nel sito o clicca l'icona per Google..." autocomplete="off">
           
           <div class="input-group-append">
-            <button class="btn btn-primary" type="button" id="google-btn" title="Cerca su Google">
+            <button class="btn btn-outline-secondary" type="button" id="google-btn" title="Cerca su Google">
               <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Color_Icon.svg" alt="Google" width="20">
             </button>
           </div>
         </div>
       </div>
 
-      <div id="results-container" class="mt-4">
-        <ul class="link-list" id="results-list">
-          </ul>
+      <div id="results-container" class="mt-2">
+        <ul class="link-list" id="results-list"></ul>
       </div>
 
     </div>
@@ -34,13 +33,22 @@ layout: default
 </div>
 
 
+
+
+
+
+
+
+
+
+
 <script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
 
 <script src="search.json"></script>
 
 <script>
-  // 1. Configurazione Ricerca Interna (Jekyll)
-  SimpleJekyllSearch({
+// 1. Configurazione Ricerca Interna (Jekyll)
+  const sjs = SimpleJekyllSearch({
     searchInput: document.getElementById('search-input'),
     resultsContainer: document.getElementById('results-list'),
     json: '/search.json',
@@ -56,21 +64,44 @@ layout: default
     noResultsText: '<li class="list-item">Nessun risultato trovato nel sito.</li>'
   });
 
-  // 2. Funzione Pulsante Google
-  document.getElementById('google-btn').addEventListener('click', function() {
+  // 2. Funzione per cercare su Google
+  function searchGoogle() {
     const query = document.getElementById('search-input').value;
     if (query) {
       window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
-    } else {
-      alert("Scrivi qualcosa per cercare su Google!");
     }
+  }
+
+  // Click sul pulsante Google
+  document.getElementById('google-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    searchGoogle();
   });
 
-  // Opzionale: Cerca su Google anche premendo INVIO se non ci sono risultati interni
+  // Gestione tasto INVIO
   document.getElementById('search-input').addEventListener('keypress', function (e) {
-    if (e.key === 'Enter' && document.getElementById('results-list').children.length === 0) {
-        const query = this.value;
-        window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+    if (e.key === 'Enter') {
+        // Se vuoi che l'invio vada SEMPRE su Google (come un browser vero):
+        searchGoogle();
+        
+        // Se invece vuoi che vada su Google SOLO SE il sito è vuoto, usa:
+        /*
+        if (document.getElementById('results-list').innerText.includes("Nessun risultato")) {
+            searchGoogle();
+        }
+        */
     }
   });
 </script>
+<style>#results-container {
+    position: absolute;
+    width: 100%;
+    z-index: 1000;
+    background: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-height: 400px;
+    overflow-y: auto;
+}
+#results-list {
+    margin-bottom: 0;
+}</style>
