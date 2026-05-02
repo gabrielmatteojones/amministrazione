@@ -5,51 +5,6 @@ layout: default
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web:300,400,600,700" />
 
 
-    
-
-
-
-  <style>
-    body {
-      background-color: #f5f7f9;
-    }
-
-    /* Barra di ricerca */
-    .search-bar .form-control,
-    .search-bar .btn {
-      height: 56px;
-    }
-
-    .search-bar .form-control {
-      border: 2px solid var(--bs-primary);
-      border-right: 0;
-      box-shadow: none;
-    }
-
-    .search-bar .form-control:focus {
-      z-index: 2;
-      border-color: var(--bs-primary);
-      box-shadow: 0 0 0 0.15rem rgba(var(--bs-primary-rgb), 0.25);
-    }
-
-    .search-bar .btn {
-      border: 2px solid var(--bs-primary);
-      font-weight: 600;
-    }
-
-    /* Card coerente col primary */
-    .search-card {
-      background-color: rgba(var(--bs-primary-rgb), 0.08);
-      border: none;
-    }
-
-    /* Titoli */
-    .text-primary-soft {
-      color: rgba(var(--bs-primary-rgb), 0.8);
-    }
-  </style>
-
-
 
 
 <div class="container my-6">
@@ -145,9 +100,9 @@ layout: default
             card.innerHTML = `
                 <div class="card-body">
                     <h3 class="card-title h5">
-                        <a href="${item.url || '#'}" class="text-decoration-none">${item.title || 'Documento'}</a>
+                        <a href="${item.url || '#'}" class="text-decoration-none text-primary">${item.title || 'Documento'}</a>
                     </h3>
-                    <p class="card-text small text-muted">${(item.content || item.description || '').substring(0, 150)}...</p>
+                    <p class="card-text small text-muted ">${(item.content || item.description || '').substring(0, 150)}...</p>
                 </div>
             `;
             resultsList.appendChild(card);
