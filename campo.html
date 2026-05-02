@@ -1,100 +1,192 @@
----
-layout: default
----
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ricerca con Query URL</title>
+    <title>Ricerca Avanzata JSON</title>
     <style>
-        body { font-family: sans-serif; padding: 20px; background: #f9f9f9; }
-        .search-container { max-width: 500px; margin: 0 auto; position: relative; }
-        
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
         input#search-input {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
+            padding: 16px 20px;
+            border: 2px solid transparent;
+            border-radius: 12px;
             font-size: 16px;
+            outline: none;
             box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input#search-input:focus {
+            border-color: var(--primary-color);
         }
 
         #results-list {
             list-style: none;
             padding: 0;
-            margin: 10px 0;
+            margin-top: 15px;
             background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            display: none;
+        }
+
+        #results-list li {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        #results-list li:last-child {
+            border-bottom: none;
         }
 
         #results-list li a {
             display: block;
-            padding: 10px 15px;
+            padding: 14px 20px;
             text-decoration: none;
-            color: #333;
-            border-bottom: 1px solid #eee;
+            color: var(--text-color);
+            transition: background 0.2s;
         }
 
-        #results-list li a:hover { background: #f0f7ff; color: #007bff; }
+        #results-list li a:hover {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+        }
+
+        .status-msg {
+            padding: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .error { color: #ef4444; }
     </style>
 </head>
 <body>
 
-<div class="search-container">
-    <input type="text" id="search-input" placeholder="Cerca..." autocomplete="off">
-    <ul id="results-list"></ul>
-</div>
+    <div class="search-container">
+        <div class="input-wrapper">
+            <input type="text" id="search-input" placeholder="Scrivi per cercare (es. 'progetto')..." autocomplete="off">
+        </div>
+        <ul id="results-list"></ul>
+    </div>
 
-<script>
-    const searchInput = document.getElementById('search-input');
-    const resultsList = document.getElementById('results-list');
-    const jsonUrl = 'https://gabrielmatteojones.github.io/www2/search.json';
-    let data = [];
+    <script>
+        const searchInput = document.getElementById('search-input');
+        const resultsList = document.getElementById('results-list');
+        const jsonUrl = 'https://gabrielmatteojones.github.io/www2/search.json';
+        
+        let database = [];
 
-    // 1. Funzione per eseguire la ricerca
-    function performSearch(query) {
-        resultsList.innerHTML = '';
-        if (query.length < 2) return;
+        // Inizializzazione
+        async function init() {
+            try {
+                // Caricamento dati
+                const response = await fetch(jsonUrl);
+                if (!response.ok) throw new Error("Impossibile scaricare il file JSON");
+                
+                database = await response.json();
+                console.log("Dati caricati con successo");
 
-        const matches = data.filter(item => 
-            item.title.toLowerCase().includes(query.toLowerCase())
-        );
+                // Gestione della Query nell'URL (?q=...)
+                const params = new URLSearchParams(window.location.search);
+                const query = params.get('q');
 
-        matches.forEach(item => {
-            const li = document.createElement('li');
-            li.innerHTML = `<a href="${item.url}">${item.title}</a>`;
-            resultsList.appendChild(li);
-        });
-    }
+                if (query) {
+                    const decodedQuery = decodeURIComponent(query);
+                    searchInput.value = decodedQuery;
+                    executeSearch(decodedQuery);
+                }
 
-    // 2. Caricamento dati e controllo Query String
-    async function init() {
-        try {
-            const response = await fetch(jsonUrl);
-            data = await response.json();
-
-            // Legge il parametro "q" dall'URL (es: ?q=esempio)
-            const urlParams = new URLSearchParams(window.location.search);
-            const queryParam = urlParams.get('q');
-
-            if (queryParam) {
-                searchInput.value = queryParam; // Mette il testo nella barra
-                performSearch(queryParam);      // Esegue la ricerca
+            } catch (err) {
+                showStatus(`Errore: ${err.message}. Assicurati di caricare la pagina su un server (GitHub Pages o locale).`, true);
             }
-        } catch (e) {
-            console.error("Errore caricamento:", e);
         }
-    }
 
-    // 3. Evento di digitazione manuale
-    searchInput.addEventListener('input', (e) => {
-        performSearch(e.target.value);
-    });
+        function executeSearch(text) {
+            const term = text.toLowerCase().trim();
+            resultsList.innerHTML = '';
+            
+            if (term.length < 2) {
+                resultsList.style.display = 'none';
+                return;
+            }
 
-    init();
-</script>
+            // Filtro flessibile su tutte le chiavi dell'oggetto
+            const matches = database.filter(item => {
+                return Object.values(item).some(value => 
+                    String(value).toLowerCase().includes(term)
+                );
+            });
+
+            if (matches.length > 0) {
+                renderResults(matches);
+            } else {
+                showStatus("Nessun risultato trovato per '" + text + "'");
+            }
+        }
+
+        function renderResults(items) {
+            items.forEach(item => {
+                const li = document.createElement('li');
+                // Adattamento automatico dei campi (usa title o name o il primo valore)
+                const title = item.title || item.name || Object.values(item)[0];
+                const url = item.url || item.link || "#";
+                
+                li.innerHTML = `<a href="${url}">${title}</a>`;
+                resultsList.appendChild(li);
+            });
+            resultsList.style.display = 'block';
+        }
+
+        function showStatus(msg, isError = false) {
+            resultsList.innerHTML = `<li class="status-msg ${isError ? 'error' : ''}">${msg}</li>`;
+            resultsList.style.display = 'block';
+        }
+
+        // Listener per la digitazione
+        searchInput.addEventListener('input', (e) => {
+            executeSearch(e.target.value);
+        });
+
+        // Avvio
+        init();
+    </script>
 
 </body>
 </html>
