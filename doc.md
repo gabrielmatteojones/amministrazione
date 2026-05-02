@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: docs
 title: "Titolo del Documento"
 description: "Descrizione del documento interno gestito dall'ufficio digitale."
 tematica: "Area IT / Documentazione interna"
