@@ -2,88 +2,71 @@
 layout: default
 ---
 
-<div class="container my-5">
-    
-    <div class="search-wrapper p-4 mb-5 bg-light rounded shadow-sm">
-        <h2 class="text-primary text-center mb-4">Cerca nel Catalogo</h2>
-        <form action="" method="GET" class="d-flex shadow-sm">
-            <input type="text" name="q" id="search-input" 
-                   class="form-control border-primary border-2 rounded-start" 
-                   placeholder="Cerca tra le pagine o i libri..." 
-                   style="height: 54px; font-size: 1.1rem;">
-            
-            <button class="btn btn-primary rounded-0 px-4" type="submit" style="height: 54px; font-weight: bold;">
-                CERCA
-            </button>
-            
-            <button class="btn btn-white border-primary border-2 border-start-0 rounded-end px-3" 
-                    type="button" id="google-btn" title="Cerca su Google">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Color_Icon.svg" width="22" alt="Google">
-            </button>
-        </form>
-    </div>
 
-    <div class="results-container">
-        <h5 class="text-secondary border-bottom pb-2 mb-4">
-            Risultati per: <span id="search-query" class="text-primary fw-bold"></span>
-        </h5>
-        
-        <div id="results-list-wrapper">
-            <ul class="list-unstyled" id="results-list">
-                </ul>
+<div id="main" role="main" class="container">
+        <div class="container my-5">
+            <form action="" method="GET"> <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">
+                                <svg class="icon icon-sm icon-primary"><use xlink:href="/assets/bootstrap-italia/dist/svg/sprites.svg#it-search"></use></svg>
+                            </div>
+                        </div>
+                        <input type="text" name="q" id="search-input" class="form-control" placeholder="Cerca nel mio Google interno...">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="submit">Cerca</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="container my-5">
+            <h1>Risultati per: <span id="search-query"></span></h1>
+            <hr>
+            <div id="results-list-container" class="link-list-wrapper">
+                <ul class="link-list" id="results-list">
+                    </ul>
+            </div>
         </div>
     </div>
-</div>
 
-<style>
-    /* Personalizzazione extra per i risultati */
-    .result-card {
-        padding: 20px;
-        border-bottom: 1px solid #e6e9f2;
-        transition: background 0.2s;
-        text-decoration: none !important;
-        display: block;
-    }
-    .result-card:hover {
-        background-color: #f2f7fc;
-    }
-    .result-title {
-        color: #0066cc;
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin-bottom: 4px;
-    }
-    .result-content {
-        color: #333;
-        font-size: 0.95rem;
-    }
-    .result-url {
-        color: #768591;
-        font-size: 0.8rem;
-        margin-top: 8px;
-    }
-</style>
+    <script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q');
+            const queryDisplay = document.getElementById('search-query');
+            const searchInput = document.getElementById('search-input');
 
-<script>
-    // Configurazione aggiornata con il nuovo design
-    const sjs = SimpleJekyllSearch({
-        searchInput: document.getElementById('search-input'),
-        resultsContainer: document.getElementById('results-list'),
-        json: 'search.json',
-        searchResultTemplate: `
-            <li>
-                <a class="result-card" href="{url}">
-                    <div class="result-title">{title}</div>
-                    <div class="result-content">{content}</div>
-                    <div class="result-url">Link: {url}</div>
-                </a>
-            </li>`,
-        noResultsText: '<div class="p-4 text-center text-muted italic">Nessuna corrispondenza trovata nel sito.</div>'
-    });
+            if (query) {
+                queryDisplay.innerText = query;
+                searchInput.value = query; // Mantiene la parola scritta nella barra
+            }
 
-    // Gestione tasto Google
-    document.getElementById('google-btn').addEventListener('click', function() {
-        const q = document.getElementById('search-input').value;
-        if(q) window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
-    });
-</script>
+            // Inizializzazione libreria
+            const sjs = SimpleJekyllSearch({
+                searchInput: document.getElementById('search-input'),
+                resultsContainer: document.getElementById('results-list'),
+                json: 'search.json', // IMPORTANTE: controlla se serve lo slash / davanti
+                searchResultTemplate: `
+                    <li>
+                        <a class="list-item left-icon" href="{url}">
+                            <div class="it-right-zone">
+                                <span class="text"><strong>{title}</strong></span>
+                                <em>{content}</em>
+                            </div>
+                        </a>
+                    </li>`,
+                noResultsText: '<li class="list-item">Nessun risultato trovato.</li>'
+            });
+
+            // FORZATURA RICERCA ALL'AVVIO
+            // La libreria a volte ha bisogno di un millisecondo per caricare il JSON
+            if (query) {
+                setTimeout(function() {
+                    sjs.search(query);
+                }, 500); 
+            }
+        });
+    </script>
