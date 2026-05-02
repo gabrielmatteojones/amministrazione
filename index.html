@@ -33,34 +33,45 @@ title: Risultati della ricerca
 </div>
 
 <script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
-<script src="search.json"></script>
 
 <script>
-  // Estraiamo la parola cercata dall'URL (es. ?q=parola)
-  const urlParams = new URLSearchParams(window.location.search);
-  const query = urlParams.get('q');
-  document.getElementById('search-query').innerText = query;
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. Recupera la parola cercata dall'URL (es: ?q=parola)
+    const urlParams = new URLSearchParams(window.location.search);
+    const query = urlParams.get('q');
+    
+    // Mostra la parola cercata nel titolo della pagina (se hai un elemento con id="search-query")
+    const queryDisplay = document.getElementById('search-query');
+    if (queryDisplay && query) {
+      queryDisplay.innerText = query;
+    }
 
-  // Inizializziamo la ricerca sulla pagina dei risultati
-  SimpleJekyllSearch({
-    searchInput: document.createElement('input'), // Input virtuale per far funzionare la libreria
-    resultsContainer: document.getElementById('results-list'),
-    json: 'search.json',
-    searchResultTemplate: `
-      <li>
-        <a class="list-item" href="{url}">
-          <div class="it-right-zone">
-            <span class="text"><strong>{title}</strong></span>
-            <em>{content}</em>
-          </div>
-        </a>
-      </li>`,
-    noResultsText: '<p>Nessun risultato trovato nel catalogo interno.</p>'
+    // 2. Inizializzazione del motore di ricerca
+    const sjs = SimpleJekyllSearch({
+      searchInput: document.createElement('input'), // Input "fantasma" necessario alla libreria
+      resultsContainer: document.getElementById('results-list'), // Dove appariranno i risultati
+      json: 'search.json', // Percorso del file dati
+      
+      // Template del risultato (Design Bootstrap Italia)
+      searchResultTemplate: `
+        <li>
+          <a class="list-item left-icon" href="{url}">
+            <div class="it-right-zone">
+              <span class="text"><strong>{title}</strong></span>
+              <em>{content}</em>
+            </div>
+          </a>
+        </li>`,
+      
+      noResultsText: '<li class="list-item">Nessun risultato trovato per questa ricerca.</li>',
+      
+      // 3. Esegui la ricerca appena i dati JSON sono pronti
+      success: function() {
+        if (query) {
+          console.log("Ricerca avviata per:", query);
+          sjs.search(query);
+        }
+      }
+    });
   });
-
-  // Trucco: forziamo la ricerca della query appena la pagina carica
-  setTimeout(() => {
-    const sjs = SimpleJekyllSearch({ /* stessa config sopra */ });
-    sjs.search(query);
-  }, 100);
 </script>
