@@ -133,14 +133,42 @@
 
 
 
-{% assign posts = site.posts %}
 
-<!-- HERO SENZA IMMAGINE -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% assign posts = site.posts %}
+{% assign featured = posts.first %}
+
+<!-- HERO -->
 <section class="it-hero-wrapper it-dark bg-primary">
   <div class="container">
-    {% assign featured = posts.first %}
     <div class="it-hero-text-wrapper bg-dark">
-      <span class="it-Categoria">In evidenza</span>
+      <span class="it-Categoria">Ultimo Post</span>
       <h1 class="no_toc">{{ featured.title }}</h1>
 
       {% if featured.excerpt %}
@@ -161,10 +189,10 @@
   <div class="container">
     <div class="row">
 
-      <!-- POST IN EVIDENZA GRANDE -->
+      <!-- POST GRANDE -->
       <div class="col-lg-8">
         <div class="card-wrapper">
-          <div class="card card-bg">
+          <div class="card card-bg h-100">
 
             {% if featured.image %}
             <div class="img-responsive-wrapper">
@@ -190,7 +218,7 @@
         </div>
       </div>
 
-      <!-- 2 POST LATERALI -->
+      <!-- 2 POST -->
       <div class="col-lg-4">
         {% for post in posts offset:1 limit:2 %}
         <div class="card-wrapper mb-4">
@@ -207,7 +235,12 @@
             {% endif %}
 
             <div class="card-body">
+              <small class="text-muted d-block mb-2">
+                {{ post.date | date: "%d %B %Y" }}
+              </small>
+
               <h5 class="card-title">{{ post.title }}</h5>
+
               <a href="{{ post.url | relative_url }}" class="read-more">
                 Leggi di più
               </a>
@@ -222,34 +255,49 @@
   </div>
 </section>
 
-<!-- TUTTI GLI ALTRI POST -->
+<!-- ALTRI POST -->
 <section class="section bg-light py-5">
   <div class="container">
     <div class="row">
 
       {% for post in posts offset:3 %}
-      <div class="col-md-4">
-        <div class="card-wrapper">
-          <div class="card card-img no-after">
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card-wrapper h-100">
+          <div class="card card-img no-after h-100 shadow-sm">
 
             {% if post.image %}
             <div class="img-responsive-wrapper">
               <div class="img-responsive">
-                <figure class="img-wrapper">
+                <figure class="img-wrapper mb-0">
                   <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                 </figure>
               </div>
             </div>
             {% endif %}
 
-            <div class="card-body">
-              <h5 class="card-title">{{ post.title }}</h5>
-              <p class="card-text">
-                {{ post.excerpt | strip_html | truncate: 100 }}
+            <div class="card-body d-flex flex-column">
+
+              <small class="text-muted mb-2">
+                {{ post.date | date: "%d %B %Y" }}
+              </small>
+
+              <h5 class="card-title">
+                <a href="{{ post.url | relative_url }}" class="text-decoration-none">
+                  {{ post.title }}
+                </a>
+              </h5>
+
+              <p class="card-text flex-grow-1">
+                {{ post.excerpt | strip_html | truncate: 110 }}
               </p>
-              <a href="{{ post.url | relative_url }}" class="read-more">
-                Leggi di più
+
+              <a href="{{ post.url | relative_url }}" class="read-more mt-auto">
+                <span class="text">Leggi articolo</span>
+                <svg class="icon">
+                  <use xlink:href="{{ '/bootstrap-italia/dist/svg/sprites.svg#it-arrow-right' | relative_url }}"></use>
+                </svg>
               </a>
+
             </div>
 
           </div>
@@ -260,6 +308,37 @@
     </div>
   </div>
 </section>
+
+<!-- STILE AGGIUNTIVO -->
+<style id="7h8j9k">
+.card img {
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-title a {
+  color: inherit;
+}
+
+.card-title a:hover {
+  text-decoration: underline;
+}
+</style>
+
+
+
+
+
+
+
 
 
 
