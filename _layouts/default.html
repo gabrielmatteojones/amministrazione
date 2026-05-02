@@ -3,6 +3,56 @@
   <head>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-italia@2.18.1/dist/css/bootstrap-italia.min.css">
 <link rel="stylesheet" href="https://www.comune.bologna.it/style.min.css?v=1874">
+	<style>
+		.wait-container {
+			position: absolute;
+			top: 50%; left: 50%;
+			transform: translate(-50%, -50%);
+			-webkit-transform: translate(-50%, -50%);
+			-moz-transform: translate(-50%, -50%);
+		}
+		.wait-logo {
+			position: relative;
+			fill: #ddd;
+			text-align: center;
+		}
+		.wait-point {
+			width: 15px;
+			height: 15px;
+			border-radius: 50%;	
+			background: #888;
+			position: absolute;
+			top: -50%;
+			right: 9%;
+			transform: translate(50%, -91%);
+			-webkit-transform: translate(50%, -91%);
+			-moz-transform: translate(50%, -91%);
+		}
+		.wait-point.wait-point-bounce {
+			animation:wait-point-bounce 1s infinite
+		}
+
+		@keyframes wait-point-bounce {
+			0%,90%{animation-timing-function:linear}
+			10%{animation-timing-function:cubic-bezier(0,0.4,0.6,1)}
+			50%{animation-timing-function:cubic-bezier(0.4,0,1,0.6)}
+			0%{-webkit-transform:translate(0,30%) scaleY(0.5);transform:translate(0,30%) scaleY(0.5)}
+			10%{-webkit-transform:translate(0,5%) scaleY(1.1);transform:translate(0,5%) scaleY(1.1)}
+			50%{-webkit-transform:translate(0,-37%) scaleY(1.1);transform:translate(0,-37%) scaleY(1.1)}
+			90%{-webkit-transform:translate(0,5%) scaleY(1.1);transform:translate(0,5%) scaleY(1.1)}
+			100%{-webkit-transform:translate(0,30%) scaleY(0.5);transform:translate(0,30%) scaleY(0.5)}
+		}
+		.myportal-content {
+			height: 3000px;
+			width: 100%;
+			color: #FFFFFF;
+			pointer-events: none;
+		}
+
+		.myportal-content p {
+			font-size: 50px;
+		}
+	</style>
 </head>
   <body>
 
