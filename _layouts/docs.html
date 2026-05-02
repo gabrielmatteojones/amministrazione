@@ -160,18 +160,18 @@ Salta oltre l'indice <span class="visually-hidden">delle voci interne al contenu
 
 
             <h3>Descrizione</h3>
-            {{ page.description }}
-            <br>
+            <p>{{ page.description }}</p>
+            <p></p>
 
             <h3>Area Tematica</h3>
-            {{ page.tematica }}
-            <br>
+            <p>{{ page.tematica }}</p>
+            <p></p>
 
             <h3>Condivisione</h3>
                 <a href="mailto:?subject=Guarda questo documento&body=Ciao! Ti condivido questo link: {{ site.url }}{{ page.url }}">
                   Condividi via Email
                 </a>
-            <br>
+            <p></p>
 
 
 
@@ -189,7 +189,7 @@ Salta oltre l'indice <span class="visually-hidden">delle voci interne al contenu
         <a class="nrcbi-attachments__item shadow-sm mb-1" href="{{ page.ref }}" target="_blank">
             <div class="nrcbi-attachments__item-content">
               <div class="nrcbi-attachments__item-heading">
-                {{ page.title }}
+                Scarica {{ page.title }}
               </div>
           </div>
           </a>        
