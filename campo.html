@@ -3,189 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ricerca Avanzata JSON</title>
+    <title>Ricerca con Invio</title>
     <style>
-        :root {
-            --primary-color: #2563eb;
-            --bg-color: #f8fafc;
-            --text-color: #1e293b;
-        }
-
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 40px 20px;
+            padding-top: 100px;
             margin: 0;
         }
 
-        .search-container {
+        .search-box {
+            display: flex;
+            gap: 10px;
             width: 100%;
             max-width: 600px;
-        }
-
-        .input-wrapper {
-            position: relative;
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            transition: transform 0.2s;
-        }
-
-        .input-wrapper:focus-within {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         input#search-input {
-            width: 100%;
-            padding: 16px 20px;
-            border: 2px solid transparent;
-            border-radius: 12px;
-            font-size: 16px;
+            flex: 1;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
             outline: none;
-            box-sizing: border-box;
-            transition: border-color 0.2s;
+            border-radius: 50px;
         }
 
-        input#search-input:focus {
-            border-color: var(--primary-color);
-        }
-
-        #results-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 15px;
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-            display: none;
-        }
-
-        #results-list li {
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        #results-list li:last-child {
-            border-bottom: none;
-        }
-
-        #results-list li a {
-            display: block;
-            padding: 14px 20px;
-            text-decoration: none;
-            color: var(--text-color);
+        button#search-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
             transition: background 0.2s;
         }
 
-        #results-list li a:hover {
-            background-color: #f1f5f9;
-            color: var(--primary-color);
+        button#search-button:hover {
+            background-color: #0056b3;
         }
 
-        .status-msg {
-            padding: 15px;
-            text-align: center;
+        #results-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 30px;
+        }
+
+        .result-item {
+            background: white;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+
+        .result-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-item a {
+            font-size: 20px;
+            color: #1a0dab;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .result-item a:hover {
+            text-decoration: underline;
+        }
+
+        .result-item p {
+            margin: 5px 0 0;
+            color: #4d5156;
             font-size: 14px;
-            color: #64748b;
         }
 
-        .error { color: #ef4444; }
+        .no-results {
+            color: #70757a;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
 
-    <div class="search-container">
-        <div class="input-wrapper">
-            <input type="text" id="search-input" placeholder="Scrivi per cercare (es. 'progetto')..." autocomplete="off">
-        </div>
-        <ul id="results-list"></ul>
+    <div class="search-box">
+        <input type="text" id="search-input" placeholder="Cerca..." autocomplete="off">
+        <button id="search-button">Cerca</button>
     </div>
+
+    <div id="results-container"></div>
 
     <script>
         const searchInput = document.getElementById('search-input');
-        const resultsList = document.getElementById('results-list');
+        const searchButton = document.getElementById('search-button');
+        const resultsContainer = document.getElementById('results-container');
         const jsonUrl = 'https://gabrielmatteojones.github.io/www2/search.json';
         
         let database = [];
 
-        // Inizializzazione
-        async function init() {
+        // 1. Carica i dati dal JSON
+        async function loadData() {
             try {
-                // Caricamento dati
                 const response = await fetch(jsonUrl);
-                if (!response.ok) throw new Error("Impossibile scaricare il file JSON");
-                
                 database = await response.json();
-                console.log("Dati caricati con successo");
-
-                // Gestione della Query nell'URL (?q=...)
+                
+                // Controlla se c'è già una query nell'URL (es. ?q=test)
                 const params = new URLSearchParams(window.location.search);
-                const query = params.get('q');
-
-                if (query) {
-                    const decodedQuery = decodeURIComponent(query);
-                    searchInput.value = decodedQuery;
-                    executeSearch(decodedQuery);
+                const q = params.get('q');
+                if (q) {
+                    searchInput.value = q;
+                    executeSearch(q);
                 }
-
             } catch (err) {
-                showStatus(`Errore: ${err.message}. Assicurati di caricare la pagina su un server (GitHub Pages o locale).`, true);
+                console.error("Errore caricamento database", err);
             }
         }
 
-        function executeSearch(text) {
-            const term = text.toLowerCase().trim();
-            resultsList.innerHTML = '';
-            
-            if (term.length < 2) {
-                resultsList.style.display = 'none';
-                return;
-            }
+        // 2. Funzione principale di ricerca
+        function executeSearch(query) {
+            const term = query.toLowerCase().trim();
+            resultsContainer.innerHTML = ''; // Pulisce i risultati precedenti
 
-            // Filtro flessibile su tutte le chiavi dell'oggetto
+            if (term === "") return;
+
+            // Filtra i dati
             const matches = database.filter(item => {
-                return Object.values(item).some(value => 
-                    String(value).toLowerCase().includes(term)
+                return Object.values(item).some(val => 
+                    String(val).toLowerCase().includes(term)
                 );
             });
 
+            // Mostra i risultati
             if (matches.length > 0) {
-                renderResults(matches);
+                matches.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'result-item';
+                    
+                    const title = item.title || "Senza Titolo";
+                    const url = item.url || "#";
+                    const description = item.content || item.description || "";
+
+                    div.innerHTML = `
+                        <a href="${url}">${title}</a>
+                        <p>${description.substring(0, 150)}${description.length > 150 ? '...' : ''}</p>
+                    `;
+                    resultsContainer.appendChild(div);
+                });
             } else {
-                showStatus("Nessun risultato trovato per '" + text + "'");
+                resultsContainer.innerHTML = `<p class="no-results">Nessun risultato trovato per: <b>${query}</b></p>`;
             }
         }
 
-        function renderResults(items) {
-            items.forEach(item => {
-                const li = document.createElement('li');
-                // Adattamento automatico dei campi (usa title o name o il primo valore)
-                const title = item.title || item.name || Object.values(item)[0];
-                const url = item.url || item.link || "#";
-                
-                li.innerHTML = `<a href="${url}">${title}</a>`;
-                resultsList.appendChild(li);
-            });
-            resultsList.style.display = 'block';
-        }
-
-        function showStatus(msg, isError = false) {
-            resultsList.innerHTML = `<li class="status-msg ${isError ? 'error' : ''}">${msg}</li>`;
-            resultsList.style.display = 'block';
-        }
-
-        // Listener per la digitazione
-        searchInput.addEventListener('input', (e) => {
-            executeSearch(e.target.value);
+        // 3. Gestione eventi (Click e Invio)
+        searchButton.addEventListener('click', () => {
+            executeSearch(searchInput.value);
         });
 
-        // Avvio
-        init();
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                executeSearch(searchInput.value);
+            }
+        });
+
+        loadData();
     </script>
 
 </body>
