@@ -1,77 +1,67 @@
----
-layout: default
-title: Risultati della ricerca
----
-
-<div class="container my-5">
-  <form action="/ricerca.html" method="GET">
-    <div class="form-group">
-      <div class="input-group">
-        <div class="input-group-prepend">
-          <div class="input-group-text">
-            <svg class="icon icon-sm icon-primary"><use xlink:href="/assets/bootstrap-italia/dist/svg/sprites.svg#it-search"></use></svg>
-          </div>
+<div id="main" role="main" class="container">
+        <div class="container my-5">
+            <form action="" method="GET"> <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">
+                                <svg class="icon icon-sm icon-primary"><use xlink:href="/assets/bootstrap-italia/dist/svg/sprites.svg#it-search"></use></svg>
+                            </div>
+                        </div>
+                        <input type="text" name="q" id="search-input" class="form-control" placeholder="Cerca nel mio Google interno...">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="submit">Cerca</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
-        
-        <input type="text" name="q" class="form-control" placeholder="Cerca nel mio Google interno...">
-        
-        <div class="input-group-append">
-          <button class="btn btn-primary" type="submit">Cerca</button>
-        </div>
-      </div>
-    </div>
-  </form>
-</div>
 
-<div class="container my-5">
-  <h1>Risultati per: <span id="search-query"></span></h1>
-  <hr>
-  <div id="results-list" class="link-list-wrapper">
-    <ul class="link-list">
-      </ul>
-  </div>
-</div>
-
-<script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // 1. Recupera la parola cercata dall'URL (es: ?q=parola)
-    const urlParams = new URLSearchParams(window.location.search);
-    const query = urlParams.get('q');
-    
-    // Mostra la parola cercata nel titolo della pagina (se hai un elemento con id="search-query")
-    const queryDisplay = document.getElementById('search-query');
-    if (queryDisplay && query) {
-      queryDisplay.innerText = query;
-    }
-
-    // 2. Inizializzazione del motore di ricerca
-    const sjs = SimpleJekyllSearch({
-      searchInput: document.createElement('input'), // Input "fantasma" necessario alla libreria
-      resultsContainer: document.getElementById('results-list'), // Dove appariranno i risultati
-      json: 'search.json', // Percorso del file dati
-      
-      // Template del risultato (Design Bootstrap Italia)
-      searchResultTemplate: `
-        <li>
-          <a class="list-item left-icon" href="{url}">
-            <div class="it-right-zone">
-              <span class="text"><strong>{title}</strong></span>
-              <em>{content}</em>
+        <div class="container my-5">
+            <h1>Risultati per: <span id="search-query"></span></h1>
+            <hr>
+            <div id="results-list-container" class="link-list-wrapper">
+                <ul class="link-list" id="results-list">
+                    </ul>
             </div>
-          </a>
-        </li>`,
-      
-      noResultsText: '<li class="list-item">Nessun risultato trovato per questa ricerca.</li>',
-      
-      // 3. Esegui la ricerca appena i dati JSON sono pronti
-      success: function() {
-        if (query) {
-          console.log("Ricerca avviata per:", query);
-          sjs.search(query);
-        }
-      }
-    });
-  });
-</script>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q');
+            const queryDisplay = document.getElementById('search-query');
+            const searchInput = document.getElementById('search-input');
+
+            if (query) {
+                queryDisplay.innerText = query;
+                searchInput.value = query; // Mantiene la parola scritta nella barra
+            }
+
+            // Inizializzazione libreria
+            const sjs = SimpleJekyllSearch({
+                searchInput: document.getElementById('search-input'),
+                resultsContainer: document.getElementById('results-list'),
+                json: 'search.json', // IMPORTANTE: controlla se serve lo slash / davanti
+                searchResultTemplate: `
+                    <li>
+                        <a class="list-item left-icon" href="{url}">
+                            <div class="it-right-zone">
+                                <span class="text"><strong>{title}</strong></span>
+                                <em>{content}</em>
+                            </div>
+                        </a>
+                    </li>`,
+                noResultsText: '<li class="list-item">Nessun risultato trovato.</li>'
+            });
+
+            // FORZATURA RICERCA ALL'AVVIO
+            // La libreria a volte ha bisogno di un millisecondo per caricare il JSON
+            if (query) {
+                setTimeout(function() {
+                    sjs.search(query);
+                }, 500); 
+            }
+        });
+    </script>
