@@ -18,5 +18,3 @@ E poi arriviamo al mio mondo preferito. Potrò non sembrare il tipico animatore�
 Stare con i bambini è qualcosa che mi fa stare bene, soprattutto con i più piccoli (1ª–3ª elementare), ma mi trovo bene anche con i più grandi. Mi piace creare momenti belli, farli divertire, ma anche crescere insieme a loro.
 
 Se ti interessa questo lato, ho anche una sezione dedicata all’infanzia: la trovi su `[/fi23/](https://fi23.gabrieljones.it/)`.
-
-In più, ho creato anche un piccolo spazio organizzativo: si chiama **Ufficio Digitale di Gabriel Jones**. È una parte del sito (la trovi su `[/ufficio/](https://ufficio.gabrieljones.it/)`) dove puoi vedere il calendario, accedere alla directory e ai vari servizi che utilizzo.
