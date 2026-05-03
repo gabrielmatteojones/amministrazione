@@ -1,6 +1,6 @@
 ---
 layout: docs
-title: About
+title: About doc
 permalink: /about/
 ---
 
