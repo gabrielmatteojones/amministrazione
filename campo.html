@@ -1,0 +1,120 @@
+---
+layout: page
+title: Ricerca
+permalink: /campo/
+---
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web:300,400,600,700" />
+
+
+
+
+<div>
+  <div>
+    <div>
+
+      <div>
+        <div>
+          <form id="search-form" role="search">
+            <label for="search-input" class="form-label fw-semibold text-primary">Cosa stai cercando?</label>
+            <div class="input-group input-group-lg search-bar">
+              <input 
+                type="search"
+                class="form-control"
+                id="search-input"
+                placeholder="Es. codice, URL, parola chiave..."
+                autocomplete="off"
+              >
+              <button class="btn btn-primary px-4" type="submit" id="search-btn">Cerca</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="results-list" class="mt-4">
+        <div class="alert d-flex align-items-start gap-2 border-0"
+             style="background-color: #801127; color: #ffffff;">
+          <svg class="icon flex-shrink-0 mt-1"><use href="https://cdn.jsdelivr.net/npm/bootstrap-italia@2.8.2/dist/svg/sprites.svg#it-info-circle"></use></svg>
+          <div>Inserisci un termine di ricerca per visualizzare i risultati.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+    const searchInput = document.getElementById('search-input');
+    const searchForm = document.getElementById('search-form'); // Preso il form
+    const resultsList = document.getElementById('results-list');
+    const jsonUrl = '/search.json';
+
+    let dataCache = null;
+
+    async function init() {
+        try {
+            const response = await fetch(jsonUrl);
+            if (!response.ok) throw new Error("Errore caricamento dati");
+            dataCache = await response.json();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('search');
+            if (query) {
+                const term = decodeURIComponent(query);
+                searchInput.value = term;
+                performSearch(term);
+            }
+        } catch (error) {
+            showError("Impossibile connettersi al database.");
+        }
+    }
+
+    function performSearch(term) {
+        if (!dataCache) return;
+        const query = term.toLowerCase().trim();
+        resultsList.innerHTML = ''; 
+
+        if (query === "") {
+            showError("Inserisci almeno una parola chiave.");
+            return;
+        }
+
+        const filtered = dataCache.filter(item => 
+            Object.values(item).some(val => String(val).toLowerCase().includes(query))
+        );
+
+        if (filtered.length > 0) {
+            renderResults(filtered);
+        } else {
+            resultsList.innerHTML = `<div class="alert alert-warning">Nessun risultato per: <strong>${term}</strong></div>`;
+        }
+    }
+
+    function renderResults(items) {
+        items.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card card-teaser shadow-sm mb-3 p-3'; // Stile Bootstrap Italia
+            card.innerHTML = `
+                <div class="card-body">
+                    <h3 class="card-title h5">
+                        <a href="${item.url || '#'}" class="text-decoration-none text-primary">${item.title || 'Documento'}</a>
+                    </h3>
+                    <p class="card-text small text-muted ">${(item.content || item.description || '').substring(0, 150)}...</p>
+                </div>
+            `;
+            resultsList.appendChild(card);
+        });
+    }
+
+    function showError(msg) {
+        resultsList.innerHTML = `<div class="alert alert-danger">${msg}</div>`;
+    }
+
+    // Gestione corretta dell'invio (evita il refresh della pagina)
+    searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        performSearch(searchInput.value);
+    });
+
+    init();
+</script>
