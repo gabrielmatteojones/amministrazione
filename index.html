@@ -198,10 +198,15 @@ title: Home
       {{ post.date | date: "%d %B %Y" }}
     </small>
 
-    <!-- Albo Pretorio -->
-    <span class="badge bg-secondary mb-2 align-self-start">
-      Albo Pretorio
-    </span>
+    {% if post.collection == "atti" %}
+      <span class="badge bg-dark mb-2 align-self-start">
+        Atti
+      </span>
+    {% else %}
+      <span class="badge bg-secondary mb-2 align-self-start">
+        Blog
+      </span>
+    {% endif %}
 
     <h5>{{ post.title }}</h5>
 
