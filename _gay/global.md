@@ -1,5 +1,5 @@
 ---
-title: Global
+title: gay
 layout: cartella
 permalink: /vp/global/
 links:
