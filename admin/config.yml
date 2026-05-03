@@ -32,7 +32,7 @@ collections:
       - { label: "biblioteca", name: "biblioteca", widget: "string" }
       - { label: "Permalink", name: "permalink", widget: "string" }
       - { label: "Layout", name: "layout", widget: "hidden", default: "opac" }
-      - { label: "Immagine" name: "image" widget: "image" }
+      - { label: "Immagine", name: "image", widget: "image" }
       - { label: "Contenuto", name: "body", widget: "markdown" }
   - name: "posts"
     label: "Posts"
