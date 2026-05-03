@@ -2,32 +2,33 @@
 layout: none
 ---
 [
-  {% for page in site.pages %}
-    {% if page.title %}
-    {
-      "title"    : "{{ page.title | escape }}",
-      "category" : "Pagina",
-      "url"      : "{{ page.url | relative_url }}",
-      "content"  : "{{ page.content | strip_html | strip_newlines | escape | truncatewords: 50 }}"
-    }{% unless forloop.last and site.posts.size == 0 and site.file.size == 0 %},{% endunless %}
-    {% endif %}
-  {% endfor %}
+{% assign items = "" | split: "" %}
 
-  {% for post in site.posts %}
-    {
-      "title"    : "{{ post.title | escape }}",
-      "category" : "Articolo",
-      "url"      : "{{ post.url | relative_url }}",
-      "content"  : "{{ post.content | strip_html | strip_newlines | escape | truncatewords: 50 }}"
-    }{% unless forloop.last and site.file.size == 0 %},{% endunless %}
-  {% endfor %}
+{% for page in site.pages %}
+  {% if page.title %}
+    {% capture item %}
+{
+  "title": "{{ page.title | escape }}",
+  "category": "Pagina",
+  "url": "{{ page.url | relative_url }}",
+  "content": "{{ page.content | strip_html | strip_newlines | escape | truncatewords: 40 }}"
+}
+    {% endcapture %}
+    {% assign items = items | push: item %}
+  {% endif %}
+{% endfor %}
 
-  {% for f in site.file %}
-    {
-      "title"    : "{{ f.title | default: f.name | escape }}",
-      "category" : "File",
-      "url"      : "{{ f.url | relative_url }}",
-      "content"  : "{{ f.content | strip_html | strip_newlines | escape | truncatewords: 50 }}"
-    }{% unless forloop.last %},{% endunless %}
-  {% endfor %}
+{% for post in site.posts %}
+  {% capture item %}
+{
+  "title": "{{ post.title | escape }}",
+  "category": "Articolo",
+  "url": "{{ post.url | relative_url }}",
+  "content": "{{ post.content | strip_html | strip_newlines | escape | truncatewords: 40 }}"
+}
+  {% endcapture %}
+  {% assign items = items | push: item %}
+{% endfor %}
+
+{{ items | join: "," }}
 ]
