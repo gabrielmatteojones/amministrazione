@@ -43,7 +43,7 @@ ESCLUDO FEATURED DAL POOL
 <!-- ===================== -->
 <!-- HERO: ULTIMO + 2 POST -->
 <!-- ===================== -->
-<section class="section py-5 bg-primary text-white">
+<section class="section py-5 bg-danger text-white">
   <div class="container">
     <div class="row g-4 align-items-stretch">
 
@@ -83,7 +83,7 @@ ESCLUDO FEATURED DAL POOL
                   {{ post.excerpt | strip_html | truncate: 100 }}
                 </p>
 
-                <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
+                <a href="{{ post.url | relative_url }}" class="btn btn-outline-danger mt-auto">
                   Leggi
                 </a>
 
@@ -112,7 +112,7 @@ ESCLUDO FEATURED DAL POOL
     <div class="card shadow-sm mb-4">
 
       <div class="card-body">
-        <span class="badge bg-primary mb-2">Featured</span>
+        <span class="badge bg-danger mb-2">Featured</span>
 
         <h3>{{ featured.title }}</h3>
 
@@ -120,7 +120,7 @@ ESCLUDO FEATURED DAL POOL
           {{ featured.excerpt | strip_html | truncate: 180 }}
         </p>
 
-        <a href="{{ featured.url | relative_url }}" class="btn btn-primary">
+        <a href="{{ featured.url | relative_url }}" class="btn btn-danger">
           Leggi articolo
         </a>
       </div>
@@ -148,7 +148,7 @@ ESCLUDO FEATURED DAL POOL
               {{ post.excerpt | strip_html | truncate: 120 }}
             </p>
 
-            <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
+            <a href="{{ post.url | relative_url }}" class="btn btn-outline-danger mt-auto">
               Leggi
             </a>
 
@@ -192,7 +192,7 @@ ESCLUDO FEATURED DAL POOL
               {{ post.excerpt | strip_html | truncate: 100 }}
             </p>
 
-            <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
+            <a href="{{ post.url | relative_url }}" class="btn btn-outline-danger mt-auto">
               Leggi articolo
             </a>
 
