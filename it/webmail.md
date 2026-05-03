@@ -9,7 +9,7 @@ permalink: /Webmail/
 La posta elettronica del **Distretto Jones** è gestita tramite **Zoho Mail**, una piattaforma sicura e professionale che consente la gestione delle comunicazioni aziendali con dominio personalizzato.
 
 Ogni dipendente dispone di una casella email del tipo:
-**[nome.cognome@18f.it](mailto:nome.cognome@18f.it)**
+**[nome.cognome@18f.it](mailto:info@18f.it)**
 
 ---
 
