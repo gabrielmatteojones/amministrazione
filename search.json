@@ -1,34 +1,32 @@
 ---
 layout: none
 ---
+
+{% assign items = site.pages | concat: site.posts | concat: site.documents %}
+
 [
-  {% for page in site.pages %}
-    {% if page.title %}
-    {
-      "title"    : "{{ page.title | escape }}",
-      "category" : "Pagina",
-      "url"      : "{{ page.url | relative_url }}",
-      "content"  : "{{ page.content | strip_html | strip_newlines | escape | truncatewords: 50 }}"
-    }{% unless forloop.last and site.posts.size == 0 %},{% endunless %}
+{% assign first = true %}
+{% for item in items %}
+  {% if item.title %}
+    {% unless first %},{% endunless %}
+    {% assign first = false %}
+
+    {% if item.collection == "posts" %}
+      {% assign category = "Articolo" %}
+    {% elsif item.collection %}
+      {% assign category = "Documento" %}
+    {% else %}
+      {% assign category = "Pagina" %}
     {% endif %}
-  {% endfor %}
 
-  {% for post in site.posts %}
-    {
-      "title"    : "{{ post.title | escape }}",
-      "category" : "Articolo",
-      "url"      : "{{ post.url | relative_url }}",
-      "content"  : "{{ post.content | strip_html | strip_newlines | escape | truncatewords: 50 }}"
-    }{% unless forloop.last %},{% endunless %}
-  {% endfor %}
-
-  {% for doc in site.documents %}
-    {
-      "title"    : "{{ doc.title | escape }}",
-      "category" : "Documento",
-      "url"      : "{{ doc.url | relative_url }}",
-      "content"  : "{{ doc.content | strip_html | strip_newlines | escape | truncatewords: 50 }}"
-    }{% unless forloop.last %},{% endunless %}
-  {% endfor %}
-
+    {{
+      {
+        "title": item.title,
+        "category": category,
+        "url": item.url | relative_url,
+        "content": item.content | strip_html | strip_newlines | truncatewords: 50
+      } | jsonify
+    }}
+  {% endif %}
+{% endfor %}
 ]
