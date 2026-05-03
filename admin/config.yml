@@ -9,6 +9,31 @@ site_url: ""
 logo_url: "/images/logo.png" # opzionale
 
 collections:
+  - name: "pagine"
+    label: "Pagine"
+    folder: "it"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titolo", name: "title", widget: "string" }
+      - { label: "Permalink", name: "permalink", widget: "string" }
+      - { label: "Layout", name: "layout", widget: "hidden", default: "page" }
+      - { label: "Contenuto", name: "body", widget: "markdown" }
+  - name: "OPAC"
+    label: "opac"
+    folder: "it/opac"
+    create: true
+    slug: "opac-{{slug}}"
+    fields:
+      - { label: "Titolo", name: "title", widget: "string" }
+      - { label: "author", name: "author", widget: "string" }
+      - { label: "descrizione", name: "descrizione", widget: "string" }
+      - { label: "ID", name: "id", widget: "string" }
+      - { label: "biblioteca", name: "biblioteca", widget: "string" }
+      - { label: "Permalink", name: "permalink", widget: "string" }
+      - { label: "Layout", name: "layout", widget: "hidden", default: "opac" }
+      - { label: "Immagine" name: "image" widget: "image" }
+      - { label: "Contenuto", name: "body", widget: "markdown" }
   - name: "posts"
     label: "Posts"
     folder: "_posts"
@@ -21,13 +46,4 @@ collections:
       - { label: "Titolo", name: "title", widget: "string" }
       - { label: "Data", name: "date", widget: "datetime" }
       - { label: "Contenuto", name: "body", widget: "markdown" }
-  - name: "pagine"
-    label: "Pagine"
-    folder: "it"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - { label: "Titolo", name: "title", widget: "string" }
-      - { label: "Permalink", name: "permalink", widget: "string" }
-      - { label: "Layout", name: "layout", widget: "hidden", default: "page" }
-      - { label: "Contenuto", name: "body", widget: "markdown" }
+
