@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 📧 Distretto Jones – Accesso Webmail Aziendale (Zoho Mail)
+title: 📧 Accesso Webmail Aziendale (Zoho Mail)
 permalink: /Webmail/
 ---
 
