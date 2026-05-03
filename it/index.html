@@ -1,18 +1,245 @@
 ---
 layout: default
+title: Benvenuto nell'intranet di Gabriel Jones
+permalink: /
+email: info@18f.it
+autore: JonesGabriel
+Sede: Fontanafredda (PN)
+Amministrazione: Amministrazione Jones
+Locazione: amministrazione centrale Jones
 ---
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
+<style>.theme-light {
+  color: #000;
+}</style>
 
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+{% assign posts = site.posts %}
 
-      <div class="entry">
-        {{ post.excerpt }}
+{% assign latest = posts | first %}
+{% assign recent = posts | slice: 1 %}
+{% assign after_recent = posts | slice: 3, 100 %}
+
+{% assign featured = after_recent | where: "evidenza", "si" | first %}
+
+{% if featured %}
+  {% assign pool = after_recent | where_exp: "p", "p.url != featured.url" %}
+{% else %}
+  {% assign pool = after_recent %}
+{% endif %}
+
+{% assign featured_side = pool | slice: 0, 2 %}
+{% assign remaining = pool | slice: 2, 100 %}
+
+
+<section class="section py-5 bg-primary text-white">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+
+      <!-- ULTIMO POST -->
+      <div class="col-lg-6 d-flex flex-column justify-content-center">
+
+        {% if latest %}
+          <h1 class="mb-3">{{ latest.title }}</h1>
+
+          <p class="lead">
+            {{ latest.excerpt | strip_html | truncate: 180 }}
+          </p>
+
+          <a href="{{ latest.url | relative_url }}" class="btn btn-light">
+            Leggi articolo
+          </a>
+        {% endif %}
+
       </div>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
+      <!-- 2 POST RECENTI -->
+      <div class="col-lg-6">
+        <div class="row g-3">
+
+          {% for post in recent %}
+          <div class="col-12">
+
+            <div class="card h-100 shadow-sm theme-light">
+              <div class="card-body d-flex flex-column theme-light">
+
+                <small class="text-muted mb-2">
+                  {{ post.date | date: "%d %B %Y" }}
+                </small>
+
+                <h5>{{ post.title }}</h5>
+
+                <p class="flex-grow-1">
+                  {{ post.excerpt | strip_html | truncate: 100 }}
+                </p>
+
+                <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
+                  Leggi
+                </a>
+
+              </div>
+            </div>
+
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section py-5 bg-light">
+  <div class="container">
+
+    <h2 class="mb-4">In evidenza</h2>
+
+    <!-- POST IN EVIDENZA -->
+    {% if featured %}
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-body">
+
+        <span class="badge bg-primary mb-2">Featured</span>
+
+        <h3>{{ featured.title }}</h3>
+
+        <p>
+          {{ featured.excerpt | strip_html | truncate: 180 }}
+        </p>
+
+        <a href="{{ featured.url | relative_url }}" class="btn btn-primary">
+          Leggi articolo
+        </a>
+
+      </div>
+
+    </div>
+    {% endif %}
+
+    <!-- 2 POST ACCANTO -->
+    <div class="row g-4">
+
+      {% for post in featured_side %}
+      <div class="col-md-6">
+
+        <div class="card h-100 shadow-sm">
+
+          <div class="card-body d-flex flex-column">
+
+            <small class="text-muted mb-2">
+              {{ post.date | date: "%d %B %Y" }}
+            </small>
+
+            <h5>{{ post.title }}</h5>
+
+            <p class="flex-grow-1">
+              {{ post.excerpt | strip_html | truncate: 120 }}
+            </p>
+
+            <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
+              Leggi
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section py-5">
+  <div class="container">
+
+    <div class="row g-4">
+
+      {% for post in remaining %}
+      <div class="col-md-6 col-lg-4">
+
+        <div class="card h-100 shadow-sm">
+
+          <div class="card-body d-flex flex-column">
+
+            <small class="text-muted mb-2">
+              {{ post.date | date: "%d %B %Y" }}
+            </small>
+
+            <h5>
+              <a href="{{ post.url | relative_url }}" class="text-decoration-none">
+                {{ post.title }}
+              </a>
+            </h5>
+
+            <p class="flex-grow-1">
+              {{ post.excerpt | strip_html | truncate: 100 }}
+            </p>
+
+            <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
+              Leggi articolo
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="row mb-4">
+      <div class="col">
+        <h2 class="h4">Documenti</h2>
+        <p class="text-muted mb-0">Ultimi aggiornamenti e pubblicazioni</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      {% assign docs = site.documents | sort: "date" | reverse %}
+
+      {% for doc in docs limit:3 %}
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100">
+
+          <div class="card-body">
+            <small class="text-muted">
+              {{ doc.date | date: "%d %b %Y" }}
+            </small>
+
+            <h5 class="card-title mt-2">
+              {{ doc.title }}
+            </h5>
+
+            <p class="card-text">
+              {{ doc.excerpt }}
+            </p>
+
+            <a href="{{ doc.url | relative_url }}" class="btn btn-primary btn-sm">
+              Leggi documento
+            </a>
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
