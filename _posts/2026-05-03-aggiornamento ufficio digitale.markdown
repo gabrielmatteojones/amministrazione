@@ -3,6 +3,7 @@ layout: post
 title:  "📢 Nuovo lancio: Ufficio Digitale di Gabriel Jones"
 date:   2026-05-03 00:06:48 +0000
 categories: comunicazioni
+evidenza: si
 ---
 
 È ufficialmente online il mio nuovo spazio digitale: Ufficio Digitale di Gabriel Jones, un ambiente pensato per organizzare e raccogliere tutto in un unico luogo.
