@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 📧 Accesso Webmail Aziendale (Zoho Mail)
+title: 📧 Accesso Webmail (Zoho Mail)
 permalink: /Webmail/
 ---
 
@@ -13,9 +13,9 @@ Ogni dipendente dispone di una casella email del tipo:
 
 ---
 
-## 🔐 Accesso alla Webmail
+#### 🔐 Accesso alla Webmail
 
-### 🌐 1. Accesso al portale
+##### 🌐 1. Accesso al portale
 
 Per accedere alla posta elettronica aprire il browser e andare su:
 
@@ -25,7 +25,7 @@ Oppure utilizzare il link personalizzato fornito dall’IT aziendale (se disponi
 
 ---
 
-### 👤 2. Inserimento credenziali
+#### 👤 2. Inserimento credenziali
 
 Nella schermata di login inserire:
 
@@ -34,7 +34,7 @@ Nella schermata di login inserire:
 
 ---
 
-### 🔒 3. Verifica di sicurezza (se attiva)
+#### 🔒 3. Verifica di sicurezza (se attiva)
 
 Il sistema potrebbe richiedere un secondo fattore di autenticazione:
 
@@ -44,7 +44,7 @@ Il sistema potrebbe richiedere un secondo fattore di autenticazione:
 
 ---
 
-### 📬 4. Accesso alla casella
+#### 📬 4. Accesso alla casella
 
 Dopo l’autenticazione si accede alla webmail con funzioni complete:
 
@@ -56,7 +56,7 @@ Dopo l’autenticazione si accede alla webmail con funzioni complete:
 
 ---
 
-## ⚙️ Funzionalità principali
+#### ⚙️ Funzionalità principali
 
 ✔ Email aziendale con dominio personalizzato
 ✔ Interfaccia web sicura e accessibile ovunque
@@ -66,9 +66,9 @@ Dopo l’autenticazione si accede alla webmail con funzioni complete:
 
 ---
 
-## ⚠️ Problemi di accesso e soluzioni
+#### ⚠️ Problemi di accesso e soluzioni
 
-### ❌ Password errata
+##### ❌ Password errata
 
 * Verificare maiuscole/minuscole
 * Utilizzare la funzione “Password dimenticata”
@@ -76,14 +76,14 @@ Dopo l’autenticazione si accede alla webmail con funzioni complete:
 
 ---
 
-### ❌ Account bloccato
+#### ❌ Account bloccato
 
 * Troppi tentativi errati possono bloccare l’account
 * Contattare l’amministratore interni@18f.it
 
 ---
 
-### ❌ Problemi con 2FA
+#### ❌ Problemi con 2FA
 
 * Verificare app Zoho OneAuth
 * Controllare numero/email di recupero
@@ -91,7 +91,7 @@ Dopo l’autenticazione si accede alla webmail con funzioni complete:
 
 ---
 
-### ❌ Pagina non raggiungibile
+#### ❌ Pagina non raggiungibile
 
 * Controllare connessione internet
 * Provare altro browser (Chrome/Edge/Firefox)
@@ -99,7 +99,7 @@ Dopo l’autenticazione si accede alla webmail con funzioni complete:
 
 ---
 
-## 📱 Accesso da dispositivi mobili
+#### 📱 Accesso da dispositivi mobili
 
 È possibile accedere anche da smartphone tramite:
 
@@ -109,7 +109,7 @@ Dopo l’autenticazione si accede alla webmail con funzioni complete:
 
 ---
 
-## 🧭 Supporto tecnico
+#### 🧭 Supporto tecnico
 
 Per problemi relativi alla posta elettronica contattare:
 
@@ -119,7 +119,7 @@ Per problemi relativi alla posta elettronica contattare:
 
 ---
 
-## 🔐 Buone pratiche di sicurezza
+#### 🔐 Buone pratiche di sicurezza
 
 * Non condividere mai la password
 * Attivare sempre la verifica a due fattori
