@@ -29,7 +29,7 @@ D﻿ata avvio: 2 novembre 2024
 D﻿ata conclusione: 2 dicembre 2024
 N﻿umero posizioni assegnate: 1
 
-#### ***B﻿ando di concorso nuova posizione categ. D per responsabile ufficio del distretto jones***
+#### ***B﻿ando di concorso nuova posizione categ. D per responsabile ufficio del Distretto Jones***
 
 B﻿ando di concorso per una nuova posizione a tempo indeterminato, di categoria B (Livello di direzione) per l'accesso a posizione collaboratore amministrativo per la posizione di assistente amministrativo
 
