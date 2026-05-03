@@ -28,17 +28,16 @@ permalink: /campo/
   <!-- RESULTS -->
   <div class="row justify-content-center">
     <div class="col-lg-8">
-
       <div id="results"></div>
-
     </div>
   </div>
 
 </div>
 
 <script>
-    let data = [];
+let data = [];
 
+// Carica dati
 fetch("/search.json")
   .then(r => r.json())
   .then(json => {
@@ -46,9 +45,22 @@ fetch("/search.json")
     initSearch();
   });
 
+// Legge query da URL
 function getQuery() {
   const params = new URLSearchParams(window.location.search);
   return params.get("q") || "";
+}
+
+// Tronca testo
+function truncate(text, max = 150) {
+  return text.length > max ? text.slice(0, max) + "..." : text;
+}
+
+// Evidenzia testo
+function highlight(text, query) {
+  if (!query) return text;
+  const regex = new RegExp(`(${query})`, "gi");
+  return text.replace(regex, `<mark>$1</mark>`);
 }
 
 function initSearch() {
@@ -56,21 +68,37 @@ function initSearch() {
   const btn = document.getElementById("search-btn");
   const results = document.getElementById("results");
 
-  // preload query da URL
+  // Preload da URL
   const q = getQuery();
   input.value = q;
   render(q);
 
+  // Click bottone
   btn.addEventListener("click", () => {
-    const value = input.value;
+    const value = input.value.trim();
     history.pushState(null, "", `?q=${encodeURIComponent(value)}`);
     render(value);
   });
 
+  // Invio con Enter
   input.addEventListener("keypress", (e) => {
     if (e.key === "Enter") {
       btn.click();
     }
+  });
+
+  // Live search
+  input.addEventListener("input", () => {
+    const value = input.value.trim();
+    history.replaceState(null, "", `?q=${encodeURIComponent(value)}`);
+    render(value);
+  });
+
+  // Back/forward browser
+  window.addEventListener("popstate", () => {
+    const q = getQuery();
+    input.value = q;
+    render(q);
   });
 
   function render(query) {
@@ -103,11 +131,11 @@ function initSearch() {
           <small class="text-muted">${item.category}</small>
           <h5 class="card-title mt-1">
             <a href="${item.url}" class="text-decoration-none">
-              ${item.title}
+              ${highlight(item.title, q)}
             </a>
           </h5>
           <p class="card-text">
-            ${item.content}
+            ${highlight(truncate(item.content), q)}
           </p>
         </div>
       </div>
