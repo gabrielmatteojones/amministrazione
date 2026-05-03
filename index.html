@@ -191,29 +191,32 @@ title: Home
 
 
 
+
+
 <div class="card h-100 shadow-sm theme-light text-dark">
   <div class="card-body d-flex flex-column theme-light text-dark">
 
+    <!-- Data -->
     <small class="mb-1">
       {{ post.date | date: "%d %B %Y" }}
     </small>
 
-    {% if post.collection == "atti" %}
-      <span class="badge bg-dark mb-2 align-self-start">
-        Atti
-      </span>
-    {% else %}
-      <span class="badge bg-secondary mb-2 align-self-start">
-        Blog
+    <!-- Badge solo per documenti in _atti -->
+    {% if post.path contains "_atti" %}
+      <span class="badge bg-primary mb-2 align-self-start">
+        Ultimi documenti
       </span>
     {% endif %}
 
+    <!-- Titolo -->
     <h5>{{ post.title }}</h5>
 
+    <!-- Estratto -->
     <p class="flex-grow-1">
       {{ post.excerpt | strip_html | truncate: 100 }}
     </p>
 
+    <!-- Bottone -->
     <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
       Leggi
     </a>
