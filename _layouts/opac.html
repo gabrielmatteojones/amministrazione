@@ -152,7 +152,12 @@ layout: base
                       <p>Titolo Uniforme: {{ page.title }} di {{ page.author }}</p>
                       <p>Autore: {{ page.author }}</p>
                       <p>ID risorsa: {{ page.id }}</p>
-                      <p>{{ content }}</p></div></div></section>
+                      <p>{{ content }}</p>
+<div class="text-center">
+    <img src="{{ page.imagine }}" class="rounded" alt="Un'immagine generica segnaposto con angoli arrotondati">
+  </div>
+
+                    </div></div></section>
                 <section class="nrcbi-template-content__last-update">
                   <h4 class="h6 u-no-toc">Ultimo aggiornamento: <span class="h6 fw-normal">{{ page.lastupdate }}</span></h4>
                 </section>
