@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "📢 Chiusura AGFO"
-date:   2026-05-03 00:06:48 +0000
+date:   2026-01-03 00:06:48 +0000
 categories: comunicazioni
 evidenza: si
 ---
