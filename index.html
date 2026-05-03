@@ -5,98 +5,70 @@ title: Home
 
 {% assign posts = site.posts %}
 
-{%- comment -%} POST IN EVIDENZA {%- endcomment -%}
 {% assign featured = posts | where: "evidenza", "si" | first %}
 
-{%- comment -%} ESCLUDO FEATURED IN MODO SICURO {%- endcomment -%}
+{%- comment -%}
+Rimuovo duplicati in modo sicuro usando URL
+{%- endcomment -%}
 {% if featured %}
-  {% assign posts_nf = posts | where_exp: "p", "p.url != featured.url" %}
+  {% assign base_posts = posts | where_exp: "p", "p.url != featured.url" %}
 {% else %}
-  {% assign posts_nf = posts %}
+  {% assign base_posts = posts %}
 {% endif %}
 
-{%- comment -%} ULTIMO POST (tra quelli non in evidenza) {%- endcomment -%}
-{% assign latest = posts_nf | first %}
+{% assign latest = base_posts | first %}
+{% assign next_posts = base_posts | slice: 1, 100 %}
 
-{%- comment -%} ALTRI POST {%- endcomment -%}
-{% assign others = posts_nf | slice: 1, 100 %}
-
-<!-- TOP: ULTIMO POST + CARD EVIDENZA -->
+<!-- ===================== -->
+<!-- HERO: ULTIMO ARTICOLO -->
+<!-- ===================== -->
 <section class="section py-5 bg-primary text-white">
   <div class="container">
-    <div class="row g-4 align-items-stretch">
 
-      <!-- ULTIMO POST -->
-      <div class="col-lg-8 d-flex flex-column justify-content-center">
-        <span class="it-Categoria">Ultimo Post</span>
+    {% if latest %}
+      <span class="badge bg-light text-dark mb-2">Ultimo articolo</span>
 
-        {% if latest %}
-          <h1 class="no_toc">{{ latest.title }}</h1>
+      <h1 class="mb-3">{{ latest.title }}</h1>
 
-          <p class="lead">
-            {{ latest.excerpt | strip_html | truncate: 160 }}
-          </p>
+      <p class="lead">
+        {{ latest.excerpt | strip_html | truncate: 180 }}
+      </p>
 
-          <a class="btn btn-light" href="{{ latest.url | relative_url }}">
-            Leggi di più
-          </a>
-        {% else %}
-          <h1 class="no_toc">Nessun post disponibile</h1>
-        {% endif %}
-      </div>
+      <a href="{{ latest.url | relative_url }}" class="btn btn-light">
+        Leggi articolo
+      </a>
+    {% endif %}
 
-      <!-- POST IN EVIDENZA -->
-      <div class="col-lg-4">
-        <div class="card h-100 shadow">
-
-          <div class="card-body d-flex flex-column">
-            <span class="badge bg-primary mb-2">In evidenza</span>
-
-            {% if featured %}
-              <h5 class="card-title">{{ featured.title }}</h5>
-
-              <p class="card-text flex-grow-1">
-                {{ featured.excerpt | strip_html | truncate: 120 }}
-              </p>
-
-              <a href="{{ featured.url | relative_url }}" class="btn btn-outline-primary mt-auto">
-                Leggi articolo
-              </a>
-            {% else %}
-              <p class="text-muted">Nessun contenuto in evidenza</p>
-            {% endif %}
-          </div>
-
-        </div>
-      </div>
-
-    </div>
   </div>
 </section>
 
+<!-- ===================== -->
 <!-- 2 POST SUCCESSIVI -->
+<!-- ===================== -->
 <section class="section py-5">
   <div class="container">
     <div class="row g-4">
 
-      {% for post in others limit:2 %}
+      {% for post in next_posts limit:2 %}
       <div class="col-md-6">
         <div class="card h-100 shadow-sm">
 
           <div class="card-body d-flex flex-column">
+
             <small class="text-muted mb-2">
               {{ post.date | date: "%d %B %Y" }}
             </small>
 
-            <h5 class="card-title">{{ post.title }}</h5>
+            <h5>{{ post.title }}</h5>
 
-            <p class="card-text flex-grow-1">
+            <p class="flex-grow-1">
               {{ post.excerpt | strip_html | truncate: 120 }}
             </p>
 
             <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
-              Leggi articolo
+              Leggi
             </a>
+
           </div>
 
         </div>
@@ -107,13 +79,49 @@ title: Home
   </div>
 </section>
 
-<!-- TUTTI GLI ALTRI POST -->
-<section class="section bg-light py-5">
+<!-- ===================== -->
+<!-- POST IN EVIDENZA -->
+<!-- ===================== -->
+<section class="section py-5 bg-light">
+  <div class="container">
+
+    <h2 class="mb-4">In evidenza</h2>
+
+    {% if featured %}
+    <div class="card shadow-sm">
+
+      <div class="card-body d-flex flex-column">
+
+        <span class="badge bg-primary mb-2">Featured</span>
+
+        <h4>{{ featured.title }}</h4>
+
+        <p class="flex-grow-1">
+          {{ featured.excerpt | strip_html | truncate: 180 }}
+        </p>
+
+        <a href="{{ featured.url | relative_url }}" class="btn btn-primary mt-auto">
+          Leggi articolo
+        </a>
+
+      </div>
+
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- ===================== -->
+<!-- 3 POST SUCCESSIVI -->
+<!-- ===================== -->
+<section class="section py-5">
   <div class="container">
     <div class="row g-4">
 
-      {% for post in others offset:2 %}
-      <div class="col-md-6 col-lg-4">
+      {% for post in next_posts offset:2 limit:3 %}
+      <div class="col-md-4">
+
         <div class="card h-100 shadow-sm">
 
           <div class="card-body d-flex flex-column">
@@ -122,14 +130,55 @@ title: Home
               {{ post.date | date: "%d %B %Y" }}
             </small>
 
-            <h5 class="card-title">
+            <h5>{{ post.title }}</h5>
+
+            <p class="flex-grow-1">
+              {{ post.excerpt | strip_html | truncate: 100 }}
+            </p>
+
+            <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
+              Leggi
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== -->
+<!-- TUTTI GLI ALTRI POST -->
+<!-- ===================== -->
+<section class="section py-5 bg-light">
+  <div class="container">
+    <div class="row g-4">
+
+      {% assign remaining = next_posts | slice: 5, 100 %}
+
+      {% for post in remaining %}
+      <div class="col-md-6 col-lg-4">
+
+        <div class="card h-100 shadow-sm">
+
+          <div class="card-body d-flex flex-column">
+
+            <small class="text-muted mb-2">
+              {{ post.date | date: "%d %B %Y" }}
+            </small>
+
+            <h5>
               <a href="{{ post.url | relative_url }}" class="text-decoration-none">
                 {{ post.title }}
               </a>
             </h5>
 
-            <p class="card-text flex-grow-1">
-              {{ post.excerpt | strip_html | truncate: 100 }}
+            <p class="flex-grow-1">
+              {{ post.excerpt | strip_html | truncate: 90 }}
             </p>
 
             <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
@@ -139,6 +188,7 @@ title: Home
           </div>
 
         </div>
+
       </div>
       {% endfor %}
 
