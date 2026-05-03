@@ -21,7 +21,6 @@ layout: none
       "content"  : "{{ post.content | strip_html | strip_newlines | escape | truncatewords: 50 }}"
     }{% unless forloop.last %},{% endunless %}
   {% endfor %}
-]
 
   {% for doc in site.documents %}
     {
@@ -32,4 +31,4 @@ layout: none
     }{% unless forloop.last %},{% endunless %}
   {% endfor %}
 
-  
+]
