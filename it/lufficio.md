@@ -1,11 +1,9 @@
 ---
-title: l'Ufficio
+title: About Me
 permalink: /ufficio/
 layout: page
 ---
-# C﻿hi sono
-
-Il mondo della grafica è quello che studio praticamente ogni giorno, è il mio spazio creativo dove posso esprimermi davvero. Ho anche un mio sito, **[dagab.it](https://www.dagab.it/)**, dove porto avanti questo lato. L’informatica invece è quel mondo che mi incuriosisce sempre di più: non so tutto (ovviamente 😅), ma mi piace esplorarlo e scoprire cose nuove.
+il mondo della grafica è quello che studio praticamente ogni giorno, è il mio spazio creativo dove posso esprimermi davvero. Ho anche un mio sito, **[dagab.it](https://www.dagab.it/)**, dove porto avanti questo lato. L’informatica invece è quel mondo che mi incuriosisce sempre di più: non so tutto (ovviamente 😅), ma mi piace esplorarlo e scoprire cose nuove.
 
 Poi c’è YouTube… diciamo che è uno di quei sogni che tengo lì, bello acceso. Mi piacerebbe entrarci davvero, creare contenuti miei e condividere quello che faccio e che mi piace. [Scopri di più in merito.](https://gabrieljones.it/progetti/youtube/)
 
