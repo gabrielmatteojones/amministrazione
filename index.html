@@ -188,3 +188,30 @@ title: Home
 
   </div>
 </section>
+
+
+
+<div class="card h-100 shadow-sm theme-light text-dark">
+  <div class="card-body d-flex flex-column theme-light text-dark">
+
+    <small class="mb-1">
+      {{ post.date | date: "%d %B %Y" }}
+    </small>
+
+    <!-- Albo Pretorio -->
+    <span class="badge bg-secondary mb-2 align-self-start">
+      Albo Pretorio
+    </span>
+
+    <h5>{{ post.title }}</h5>
+
+    <p class="flex-grow-1">
+      {{ post.excerpt | strip_html | truncate: 100 }}
+    </p>
+
+    <a href="{{ post.url | relative_url }}" class="btn btn-outline-primary mt-auto">
+      Leggi
+    </a>
+
+  </div>
+</div>
