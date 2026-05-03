@@ -6,7 +6,7 @@ title: Home
 {% assign posts = site.posts %}
 
 {% assign latest = posts | first %}
-{% assign recent = posts | slice: 1, 2 %}
+{% assign recent = posts | slice: 1 %}
 {% assign after_recent = posts | slice: 3, 100 %}
 
 {% assign featured = after_recent | where: "evidenza", "si" | first %}
