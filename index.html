@@ -190,10 +190,13 @@ title: Home
 </section>
 
 
+
+
+
 <section class="py-5 bg-light">
   <div class="container">
 
-    <!-- Intestazione sezione -->
+    <!-- Header -->
     <div class="row mb-4">
       <div class="col">
         <h2 class="h4">Documenti</h2>
@@ -201,54 +204,36 @@ title: Home
       </div>
     </div>
 
-    <!-- Ultimi 3 post -->
     <div class="row g-4">
 
-      <!-- Post 1 -->
-      <div class="col-12 col-md-4">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <small class="text-muted">03 Mag 2026</small>
-            <h5 class="card-title mt-2">Titolo documento 1</h5>
-            <p class="card-text">
-              Breve descrizione del documento o post per dare contesto all’utente.
-            </p>
-            <a href="#" class="btn btn-primary btn-sm">Leggi documento</a>
-          </div>
-        </div>
-      </div>
+      {% assign docs = site.documents | sort: "date" | reverse %}
 
-      <!-- Post 2 -->
+      {% for doc in docs limit:3 %}
       <div class="col-12 col-md-4">
         <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <small class="text-muted">28 Apr 2026</small>
-            <h5 class="card-title mt-2">Titolo documento 2</h5>
-            <p class="card-text">
-              Breve descrizione del secondo documento o aggiornamento.
-            </p>
-            <a href="#" class="btn btn-primary btn-sm">Leggi documento</a>
-          </div>
-        </div>
-      </div>
 
-      <!-- Post 3 -->
-      <div class="col-12 col-md-4">
-        <div class="card shadow-sm h-100">
           <div class="card-body">
-            <small class="text-muted">15 Apr 2026</small>
-            <h5 class="card-title mt-2">Titolo documento 3</h5>
+            <small class="text-muted">
+              {{ doc.date | date: "%d %b %Y" }}
+            </small>
+
+            <h5 class="card-title mt-2">
+              {{ doc.title }}
+            </h5>
+
             <p class="card-text">
-              Breve descrizione del terzo documento o comunicazione.
+              {{ doc.excerpt }}
             </p>
-            <a href="#" class="btn btn-primary btn-sm">Leggi documento</a>
+
+            <a href="{{ doc.url | relative_url }}" class="btn btn-primary btn-sm">
+              Leggi documento
+            </a>
           </div>
+
         </div>
       </div>
+      {% endfor %}
 
     </div>
   </div>
 </section>
-
-
-
