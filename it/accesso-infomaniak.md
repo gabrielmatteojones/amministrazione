@@ -1,5 +1,5 @@
 ---
-title: Accesso Infomaniak
+title: Accesso Infomaniak - MAIL
 permalink: /links/Infomaniak/
 layout: page
 ---
